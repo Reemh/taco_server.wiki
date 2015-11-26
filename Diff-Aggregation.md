@@ -10,3 +10,17 @@ The possible values are:
 | [2, X-1] | This value actually represents the number of bins in the aggregated histogram (*X* is the number of rows in the union table)                        |
 | X        | Every row/column is represented by one bar in the bar plot (most detailed per one dimension) (*X* is the number of rows/columns in the union table) |
 | >X       | This case can be "downcasted" to the case of X, so the extra *bins* are left empty.                                                                 |
+
+
+
+# Diff Result Structure
+## Diff per Entity (Row/Column)
+The server returns a list of objects for as follows (version 0.1):
+
+| Field | Type   | Meaning                                                                                                                                                                    |
+|-------|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ratio | object | Contains the ratios for this row (see bellow for the structure of this object)                                                                                             |
+| id    | string | The identifier for this row                                                                                                                                                |
+| pos   | int    | Contains the position of this id (position of bar relative to the whole table). This is most useful when we don't send one object per row but rather only the diff values. |
+
+
