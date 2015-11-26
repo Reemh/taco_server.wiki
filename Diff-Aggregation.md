@@ -24,3 +24,13 @@ The server returns a list of objects for as follows (version 0.1):
 | pos   | int    | Contains the position of this id (position of bar relative to the whole table). This is most useful when we don't send one object per row but rather only the diff values. |
 
 
+## The Ratios Object
+It's the summary of diff per table, sub-table, and entity (row/column). Each value is in the range [0,1].
+
+| Field    | Type  | Meaning                                                                                      |
+|----------|-------|----------------------------------------------------------------------------------------------|
+| no_ratio | float | The percentage of no changed cells in the table.                                             |
+| a_ratio  | float | The percentage of added cells cells in the table. It is 1 in case the ratio is per entity.   |
+| d_ratio  | float | The percentage of deleted cells cells in the table. It is 1 in case the ratio is per entity. |
+| c_ratio  | float | The percentage of content changed cells in the table.                                        |
+
