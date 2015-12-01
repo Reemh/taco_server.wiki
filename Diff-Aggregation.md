@@ -14,8 +14,15 @@ The possible values are:
 
 
 # Diff Result Structure
+The server returns an object containing the following lists (see next table).
+
+| Field | Type  | Meaning                                         |
+|-------|-------|-------------------------------------------------|
+| rows  | list  | The list of objects of diff per entity for rows |
+| cols  | list  | The list of objects of diff per entity for cols |
+
 ## Diff per Entity (Row/Column)
-The server returns a list of objects for as follows (version 0.1):
+The server returns a list of objects for as follows (version 0.2):
 
 | Field | Type   | Meaning                                                                                                                                                                    |
 |-------|--------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
